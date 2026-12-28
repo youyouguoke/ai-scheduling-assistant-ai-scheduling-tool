@@ -8,7 +8,7 @@ export function LegalPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="content">
+      <main id="main">
         <article className="legal-page">
           <h1>{content.h1}</h1>
           <p className="legal-lede">{inline(content.heroText)}</p>

@@ -236,11 +236,11 @@ export function WeekDesk({ strings }: Props) {
         ) : null}
         <div className="desk-sample" data-shipsite-sample="">
           {sampleOn ? (
-            <button type="button" className="desk-text" onClick={undoSample}>
+            <button type="button" className="ss-secondary" onClick={undoSample}>
               {strings.sampleUndo}
             </button>
           ) : (
-            <button type="button" className="desk-text" data-shipsite-example="" onClick={loadSample}>
+            <button type="button" className="ss-secondary" data-shipsite-example="" onClick={loadSample}>
               {strings.trySample}
             </button>
           )}

@@ -28,6 +28,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const nav = config.nav ?? [];
   return (
     <header className="bar">
+      <a className="skip-link" href="#main">Skip to main content</a>
       {brand(config)}
       <nav className="nav" aria-label={strings.mainNav}>
         {nav.map((item) => (

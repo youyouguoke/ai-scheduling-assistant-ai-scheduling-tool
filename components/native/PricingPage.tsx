@@ -14,7 +14,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main id="content">
+      <main id="main">
         <div className="page-head">
           <h1>{content.h1}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
@@ -36,7 +36,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 billing="month"
                 price="$9"
                 period={strings.perMonth}
-                terms={strings.notConnected}
+                terms={undefined}
                 features={(plans.items ?? []).filter((i) => i.title === "Plus").map((i) => i.body)}
               />
               <PlanCard
@@ -45,14 +45,14 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 price="$7.50"
                 period={strings.perMonth}
                 terms={`$90 ${strings.billedYearly}`}
-                features={(plans.items ?? []).filter((i) => i.title === "Plus").map((i) => i.body)}
+                features={[]}
               />
               <PlanCard
                 name="Studio"
                 billing="month"
                 price="$18"
                 period={strings.perMonth}
-                terms={strings.notConnected}
+                terms={undefined}
                 features={(plans.items ?? []).filter((i) => i.title === "Studio").map((i) => i.body)}
               />
               <PlanCard
@@ -61,16 +61,17 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 price="$15"
                 period={strings.perMonth}
                 terms={`$180 ${strings.billedYearly}`}
-                features={(plans.items ?? []).filter((i) => i.title === "Studio").map((i) => i.body)}
+                features={[]}
               />
               <PlanCard
                 name="14-Day Pass"
                 price="$6"
                 period="for 14 days"
-                terms={strings.notConnected}
+                terms={undefined}
                 features={(plans.items ?? []).filter((i) => i.title === "14-Day Pass").map((i) => i.body)}
               />
             </Plans>
+            <p className="ss-hint">{strings.notConnected}</p>
           </Section>
         ) : null}
         {rest.map((section) => (

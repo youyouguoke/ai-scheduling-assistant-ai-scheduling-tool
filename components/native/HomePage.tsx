@@ -10,7 +10,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
     <>
       <a className="skip" href="#tool">{strings.skip}</a>
       <SiteHeader config={config} />
-      <main id="content">
+      <main id="main">
         <WeekDesk strings={strings} />
         {(content.sections ?? []).map((section) =>
           section.id === "tool" ? (
