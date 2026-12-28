@@ -21,6 +21,12 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         </div>
         {plans ? (
           <Section id="plans" title={plans.title}>
+            {content.lastUpdated ? (
+              <p className="page-updated">
+                Last updated{" "}
+                <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
+              </p>
+            ) : null}
             {plans.body ? inline(plans.body) : null}
             <Plans periods={{ month: strings.priceMonthly, year: strings.priceYearly, label: "Billing period" }}>
               <PlanCard
