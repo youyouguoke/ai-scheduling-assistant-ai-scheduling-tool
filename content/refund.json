@@ -1,0 +1,76 @@
+{
+  "title": "AI Scheduling Assistant explains a refund request",
+  "description": "What to send AI Scheduling Assistant about a charge, and what a returned charge does not undo.",
+  "h1": "Request a refund",
+  "heroText": "This page is the note to send about a charge. It does not set the rules for which charges qualify.",
+  "ctas": [
+    {
+      "label": "Send a refund note",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Plan a week on this device",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to send",
+      "body": "Which charges qualify is on the [refund rules](/refunds/). Send the note from the contact page with the facts below.",
+      "steps": [
+        {
+          "title": "Plan and date",
+          "body": "Name Plus, Studio, or the 14-Day Pass, as on [Pricing](/pricing/), and give the date of the charge."
+        },
+        {
+          "title": "What happened",
+          "body": "Say whether the plan appeared on the account and whether a cloud generation returned a plan."
+        },
+        {
+          "title": "No payment digits",
+          "body": "Do not include a card number or a payment code in the message."
+        }
+      ]
+    },
+    {
+      "id": "cannot-undo",
+      "title": "What a refund cannot undo",
+      "body": "A refund returns the charge. It does not pull back a week you already used.",
+      "items": [
+        {
+          "title": "A saved download",
+          "body": "A download you stored outside the site remains yours after the charge is returned."
+        },
+        {
+          "title": "Text already sent",
+          "body": "Wording you already forwarded cannot be recalled from the person who received it."
+        },
+        {
+          "title": "Other companies",
+          "body": "A charge from Calendly, Motion, or Reclaim cannot be returned by this site."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Request a refund",
+    "description": "What to send AI Scheduling Assistant about a charge, and what a returned charge does not undo.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/refund/"
+  }
+}

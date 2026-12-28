@@ -1,0 +1,68 @@
+{
+  "title": "AI Scheduling Assistant lists cookies it sets",
+  "description": "The session cookie AI Scheduling Assistant sets after you buy, and the fact that the planner does not set an ad cookie.",
+  "h1": "Cookie policy",
+  "heroText": "This page names the cookies used to apply a paid plan. It does not describe what a cloud generation sends.",
+  "ctas": [
+    {
+      "label": "Plan a week on this device",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Write a cookie question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "session-cookie",
+      "title": "Session cookie",
+      "body": "A session cookie is set when sign-in comes with buying, so the paid plan can be applied in this browser.",
+      "items": [
+        {
+          "title": "Unpaid visit",
+          "body": "A visit that never buys does not receive this cookie."
+        },
+        {
+          "title": "Clearing it",
+          "body": "Clearing the cookie in your browser stops paid generations from matching the plan until you sign in again."
+        }
+      ]
+    },
+    {
+      "id": "ads-and-choice",
+      "title": "Ads and choice",
+      "body": "This planner does not show ads, and it does not set an advertising cookie.",
+      "items": [
+        {
+          "title": "What was sent",
+          "body": "What the server receives is in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "Plan names",
+          "body": "Paid plans are described on [Pricing](/pricing/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy",
+    "description": "The session cookie AI Scheduling Assistant sets after you buy, and the fact that the planner does not set an ad cookie.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/cookies/"
+  }
+}

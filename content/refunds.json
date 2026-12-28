@@ -1,0 +1,91 @@
+{
+  "title": "AI Scheduling Assistant states these refund rules",
+  "description": "When AI Scheduling Assistant returns a charge for Plus, Studio, or the 14-Day Pass, and what cancellation does to the current period.",
+  "h1": "Refunds and cancellation",
+  "heroText": "These rules cover cancellation and the return of a charge. They apply to Plus, Studio, and the 14-Day Pass.",
+  "ctas": [
+    {
+      "label": "Ask about a charge",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Change or buy a plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan-prices",
+      "title": "Which charges these cover",
+      "body": "The names and prices of Plus, Studio, and the 14-Day Pass are on [Pricing](/pricing/). This page does not restate them.",
+      "items": [
+        {
+          "title": "Recurring plans",
+          "body": "Plus and Studio renew until you cancel, monthly or yearly."
+        },
+        {
+          "title": "The pass",
+          "body": "The 14-Day Pass is a single payment. It does not renew."
+        }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation",
+      "body": "Cancelling Plus or Studio stops the next renewal. The period you already paid runs to its end.",
+      "items": [
+        {
+          "title": "Yearly charge",
+          "body": "A yearly plan is a single paid year. Cancelling does not split that charge into monthly refunds."
+        },
+        {
+          "title": "How to ask",
+          "body": "What to include in the note is on [Request a refund](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "when-money-returns",
+      "title": "When money returns",
+      "body": "A charge is refunded when the paid plan or pass was not applied to the account, or when a cloud generation did not return a plan.",
+      "items": [
+        {
+          "title": "Same checkout",
+          "body": "Returned money goes back through the checkout you paid with. Bank posting times are not set on this page."
+        },
+        {
+          "title": "Unused generations",
+          "body": "Unused cloud generations are not converted to cash."
+        },
+        {
+          "title": "Local law",
+          "body": "A withdrawal right the law where you live already gives you still applies on top of these rules."
+        },
+        {
+          "title": "Without a charge",
+          "body": "To plan without a charge, use the [free week planner](/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and cancellation",
+    "description": "When AI Scheduling Assistant returns a charge for Plus, Studio, or the 14-Day Pass, and what cancellation does to the current period.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/refunds/"
+  }
+}

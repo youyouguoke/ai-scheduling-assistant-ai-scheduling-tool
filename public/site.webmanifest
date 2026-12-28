@@ -1,0 +1,16 @@
+{
+  "name": "AI Scheduling Assistant",
+  "short_name": "AI Scheduling Assistant",
+  "description": "Paste your free time and tasks. Get a copyable week with conflicts and gaps marked. No seat and no calendar connection.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1b2a3a",
+  "theme_color": "#1b2a3a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

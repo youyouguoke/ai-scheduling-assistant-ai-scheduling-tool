@@ -1,0 +1,153 @@
+{
+  "title": "AI Scheduling Assistant: free week planner",
+  "description": "AI Scheduling Assistant places prioritized tasks into free windows and returns a copyable week. Free on your device, with no calendar login.",
+  "h1": "AI scheduling assistant for a pasted week",
+  "heroText": "Paste English free windows and prioritized tasks. This AI scheduling assistant places higher-priority tasks into open slots and returns a day-by-day week. The free result is made on your device, with no sign-in and no count. Nothing on that path is uploaded.",
+  "ctas": [
+    {
+      "label": "Plan my week",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your week",
+      "body": "An empty planner waits for English lines. A finished week stays on this page until you replace the notes."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a week is placed",
+      "body": "Placement prioritizes tasks by priority, placing higher-priority tasks into open blocks, so a second paste of the same notes returns the same week.",
+      "steps": [
+        {
+          "title": "Write free windows",
+          "body": "One English block per line, with a day and a clock range, such as Tue 09:00-12:00. A missing day, or a range that ends before it starts, is skipped and named. Clock ranges follow the same idea as a calendar interval in [RFC 5545](https://www.rfc-editor.org/info/rfc5545): a start and an end, not an all-day guess."
+        },
+        {
+          "title": "Name one time zone",
+          "body": "Write every clock time in one time zone and say which one in the first line, such as America/New_York. The planner does not convert zones. Zone names come from the [IANA time zone database](https://www.iana.org/time-zones)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the free week does not do",
+      "body": "The free planner reads clear English. Spoken notes, vague hours, and sentences that fight each other stay unplaced, with the reason on the week.",
+      "items": [
+        {
+          "title": "No calendar login",
+          "body": "There is no calendar login, no seat to create, and no write into Google Calendar, Outlook, or any other calendar. The result is text you copy."
+        },
+        {
+          "title": "One week on the free path",
+          "body": "The free result is one week. A longer week, a saved week, and a cloud rewrite of messy notes are sold on [plans](/pricing/), never given as a free generation."
+        },
+        {
+          "title": "English notes",
+          "body": "Notes in another language are not parsed. Split a task that needs two separate blocks into two lines before you paste."
+        },
+        {
+          "title": "Who runs it",
+          "body": "On the free path the planner does not reword your notes. Who runs the site is on [about](/about/)."
+        },
+        {
+          "title": "A vague line is skipped",
+          "body": "A line such as sometime Tuesday has no clock range, so it is named and skipped. Write the day and both clock times."
+        },
+        {
+          "title": "Not a booking page",
+          "body": "This planner does not hold a page for other people to pick a time. That is what the calendar apps on [the comparison](/compare/) are built for."
+        }
+      ]
+    },
+    {
+      "id": "plan-this-week",
+      "title": "Place this week's tasks",
+      "body": "Paste the free windows you already have. [Plan my week](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste a photo of my calendar?",
+      "answer": "No. The planner reads pasted English lines, not a picture. Type or paste the words, one free window or task per line."
+    },
+    {
+      "question": "Will this send invites?",
+      "answer": "No. It does not send invites or hold a booking page. You send the finished text yourself."
+    },
+    {
+      "question": "What if two tasks share a priority number?",
+      "answer": "The earlier line is placed first. The later line takes the next fitting window, or it is unplaced if none fits."
+    },
+    {
+      "question": "What should I send if a week looks wrong?",
+      "answer": "Use the form on the [contact page](/contact/). Include the notes you pasted and the week you expected, so the mismatch can be checked."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "AI Scheduling Assistant",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Scheduling Assistant",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Places prioritized tasks into free windows and returns a day-by-day week on the visitor's device."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I paste a photo of my calendar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The planner reads pasted English lines, not a picture. Type or paste the words, one free window or task per line."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will this send invites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It does not send invites or hold a booking page. You send the finished text yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if two tasks share a priority number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The earlier line is placed first. The later line takes the next fitting window, or it is unplaced if none fits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I send if a week looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the form on the contact page. Include the notes you pasted and the week you expected, so the mismatch can be checked."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

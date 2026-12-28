@@ -1,0 +1,83 @@
+{
+  "title": "AI Scheduling Assistant publishes this privacy policy",
+  "description": "What AI Scheduling Assistant keeps when you paste a week, run a paid cloud generation, or write from the contact form.",
+  "h1": "Privacy policy",
+  "heroText": "This policy says what leaves your device. Free planning stays on your device and that file is never uploaded. It is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Plan a week on this device",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Write a deletion request",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "on-your-device",
+      "title": "On your device",
+      "body": "The free planner reads only the one paste you give it.",
+      "items": [
+        {
+          "title": "What the paste can hold",
+          "body": "The paste can include tasks, working hours, and focus time. There is no separate form for those words."
+        },
+        {
+          "title": "Free use",
+          "body": "Free use runs on your own device, with no sign-in and no count."
+        }
+      ]
+    },
+    {
+      "id": "cloud-generation",
+      "title": "Cloud generation",
+      "body": "Each cloud generation sends the text you submit to the site's server and returns a plan for that request.",
+      "items": [
+        {
+          "title": "Not a calendar login",
+          "body": "That send is not a login to a calendar account."
+        },
+        {
+          "title": "Other products",
+          "body": "The server does not create events in Calendly, Motion, or Reclaim."
+        }
+      ]
+    },
+    {
+      "id": "messages-kept",
+      "title": "Messages kept",
+      "body": "A message from the contact page is kept for the owner so the request can be acted on. Use of a finished plan is covered in the [terms of use](/terms/).",
+      "items": [
+        {
+          "title": "Deletion scope",
+          "body": "The owner can delete contact messages and cloud-generation inputs the server holds. Include the approximate date and the plan name if you bought one, and do not include a card number."
+        },
+        {
+          "title": "Cookies",
+          "body": "Cookies are listed in the [cookie policy](/cookies/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "description": "What AI Scheduling Assistant keeps when you paste a week, run a paid cloud generation, or write from the contact form.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/privacy/"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "About AI Scheduling Assistant",
+  "description": "AI Scheduling Assistant is an independent site that plans a pasted week on your device, with no calendar login and no invented team.",
+  "h1": "An independent week planner",
+  "heroText": "AI Scheduling Assistant is for someone arranging their own week who wants a marked plan before connecting any calendar. It is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Plan a week",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "It is for one person pasting their own free windows and tasks. It is not for a team admin who already pays for seats, and it is not a meeting-notes product."
+    },
+    {
+      "id": "what-it-does",
+      "title": "What it does",
+      "body": "It reads English free windows and prioritized tasks, places higher-priority tasks into open slots, and returns a day-by-day week with conflicts, leftover gaps, and unplaced tasks. You copy that text."
+    },
+    {
+      "id": "how-it-runs",
+      "title": "How it runs",
+      "body": "The free result is made on your device, and that file is never uploaded. A cloud generation, which is sold only, sends the input to the site's server so a stronger cloud model can rewrite messy notes into the same kind of windows and tasks. [Plans](/pricing/) name the counts."
+    },
+    {
+      "id": "what-it-leaves-out",
+      "title": "What it leaves out",
+      "body": "It does not log in to a calendar, write events into one, book meetings for other people, or take meeting notes. Those jobs stay with the calendar apps named on [the comparison](/compare/)."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no team name and no affiliation with Calendly, Motion, Reclaim, or any calendar brand. Write through the form on [the contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AI Scheduling Assistant",
+    "url": "https://site.example/"
+  }
+}

@@ -1,0 +1,936 @@
+{
+  "title": "AI Scheduling Assistant",
+  "description": "Paste your free time and tasks. Get a copyable week with conflicts and gaps marked. No seat and no calendar connection.",
+  "brandName": "AI Scheduling Assistant",
+  "domain": "ai-scheduling-assistant-ai-scheduling-tool.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Scheduling Assistant: free week planner",
+    "description": "AI Scheduling Assistant places prioritized tasks into free windows and returns a copyable week. Free on your device, with no calendar login.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e05aae2f129631cc5e4dccf72278f8eaec4812760744c47ee65561e09760d101",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:ac4480d154bfa0efd97c481ff1cd183d8fb46500416a7d07733190d4d9faafd0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Scheduling Assistant pricing",
+    "description": "AI Scheduling Assistant pricing. Compare the free planner with paid plans, and check out the one that fits.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "731b139d97cb9255c2f357d498cb1561d4a88e190a0ff03b767a0cc76ffc37a9",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:35d1fd6e7fb785aaae1d73732a3ee50707a3ea7803978219e07a5999a73978c8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/compare/",
+    "contentKey": "compare",
+    "title": "AI Scheduling Assistant compared with calendar apps",
+    "description": "Where Calendly, Motion, and Reclaim are stronger, and what AI Scheduling Assistant does instead: a pasted week, with no calendar login.",
+    "index": false,
+    "canonical": "/compare/",
+    "navLabel": "Compare",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/compare/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9599c941d2efe6e0bffa400d6c7fa91233114fd18d8518456933d598d055f7e4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5e4609d22448d0c96b2b6bce96d8ca2a64e627b6dd1a40abe90d353a48490824",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/methodology/",
+    "contentKey": "methodology",
+    "title": "AI Scheduling Assistant: how a week is marked",
+    "description": "How AI Scheduling Assistant marks conflicts, leftover gaps, and unplaced tasks when it places priority tasks into open slots.",
+    "index": false,
+    "canonical": "/methodology/",
+    "navLabel": "Methodology",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/methodology/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "088a1e57cc30970b4d023415252880d59ca01614d040104a4c6956356e0b4278",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:49dd7c75cfe6d9168883913b5b2e496de232699b86195ef8e26413063e2740d9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About AI Scheduling Assistant",
+    "description": "AI Scheduling Assistant is an independent site that plans a pasted week on your device, with no calendar login and no invented team.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "47ee0e53e2e2d9303cfda68b9742b322671421e29fff7afc9dd4e39bf058f4dd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:41f24d5c99a47dc22bb73571577822e13ed7939691ce2ea1c92de96c942312ec",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact AI Scheduling Assistant",
+    "description": "Write to AI Scheduling Assistant about a wrong week, a missing feature, a plan, or a deletion request. Use the form on this page.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2575315d50564a009a598055d79b768f0d9f62228de8148ae1617e0704197286",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:459291f29599749eca02bb2c813ba0e455534677985f96ebf63ec7c068a5e41a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "AI Scheduling Assistant publishes this privacy policy",
+    "description": "What AI Scheduling Assistant keeps when you paste a week, run a paid cloud generation, or write from the contact form.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:359978dbadb8cf7021be6ac44f9af2dee2cfd65686577014cbffc13b62b38b7c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Scheduling Assistant sets these terms of use",
+    "description": "How AI Scheduling Assistant may be used to build a weekly schedule from pasted tasks, and how paid cloud generations are sold.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:00f4265d857f7caadfeedbf2cd683d6c2569cbd1aa4443d31dbfd54baf9ab1c9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "AI Scheduling Assistant states these refund rules",
+    "description": "When AI Scheduling Assistant returns a charge for Plus, Studio, or the 14-Day Pass, and what cancellation does to the current period.",
+    "index": false,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a1a6d8e4e99ac1346647a7b803020c11240ecbdfcfb1681f72c1a3a41bf11264",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "AI Scheduling Assistant lists cookies it sets",
+    "description": "The session cookie AI Scheduling Assistant sets after you buy, and the fact that the planner does not set an ad cookie.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "AI Scheduling Assistant lists cookies it sets",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:00cb3b4f84399ab5c7fd0860d2a62b8b3f1dbfddb77ffe2489a50804e8e7956f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "AI Scheduling Assistant explains a refund request",
+    "description": "What to send AI Scheduling Assistant about a charge, and what a returned charge does not undo.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "AI Scheduling Assistant explains a refund request",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d1a63c23fe0eeaa21855c4bf9121405cf2ec6e04b4cad34c224e3b5bbfb75e3f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Compare",
+    "href": "/compare/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#1b2a3a",
+  "surface": "#243648",
+  "text": "#f4f1ea",
+  "accent": "#e7a13a",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A centred tool stage on a navy desk, reading column below, p",
+  "navigationModel": "Mark and wordmark on the left, Home, Pricing, Compare and Co",
+  "heroComposition": "One compact centred title, then the paper-strip tool filling",
+  "radiusFamily": "12px on the tool card and plan cards, 10px on buttons and fi",
+  "buttonGeometry": "Flat solid fills, 48px minimum height, no gradient and no sh",
+  "surfaceTreatment": "Panels one step lighter than the navy ground, no outline, no",
+  "backgroundTexture": "None. The navy stays clean so the paper strip is the only li",
+  "dataDisplay": "A day strip of panels; tables for plan differences, with tab",
+  "iconLanguage": "No icon set. The only drawn mark is a folded paper end.",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "limits",
+    "plan-this-week"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The day strip unfolds downward into place when a week arrive",
+    "A conflict crease draws once across the overlapping hours"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#1b2a3a",
+    "surface": "#243648",
+    "text": "#f4f1ea",
+    "accent": "#e7a13a",
+    "secondary": "#d7cbb8",
+    "gradient": {
+      "angle": 180,
+      "from": "#33383a",
+      "to": "#584e3a"
+    },
+    "font": "\"Source Sans 3\", \"Segoe UI\", sans-serif",
+    "headingFont": "\"Literata\", \"Iowan Old Style\", Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact centred line that reads as the page title, nothi",
+    "tool": "Paper strip bench: paste field, one verb, strip only after a",
+    "actions": "One quiet closing band whose verb returns to this page's too",
+    "cards": "Plain titled rows, no icon tiles"
+  },
+  "aestheticDirection": "desk-lamp week strip",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A week you can hand over.",
+    "lede": "Paste free windows and tasks. Leave with a week that marks conflicts and gaps."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact centred line that reads as the tool title",
+        "source": "tool"
+      },
+      {
+        "type": "tool",
+        "variant": "paper strip bench: one large paste field, one verb, the day",
+        "source": "tool",
+        "capability": "week-placer"
+      },
+      {
+        "type": "prose",
+        "source": "how-it-works",
+        "emphasis": "normal"
+      },
+      {
+        "type": "steps",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "variant": "plain titled rows, no icons",
+        "source": "limits"
+      },
+      {
+        "type": "faq",
+        "source": "limits"
+      },
+      {
+        "type": "actions",
+        "variant": "one quiet closing band whose verb returns to this page's too",
+        "source": "plan-this-week"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line naming the plans",
+          "source": "plans"
+        },
+        {
+          "type": "cards",
+          "variant": "four plan columns with a monthly yearly switch, Studio marke",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "prose",
+          "source": "trust",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/compare/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "where-rivals-are-stronger"
+        },
+        {
+          "type": "table",
+          "source": "what-this-tool-does",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "actions",
+          "variant": "one link into the planner"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/methodology/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "conflict-rules"
+        },
+        {
+          "type": "steps",
+          "source": "open-slot-rules"
+        },
+        {
+          "type": "actions",
+          "variant": "one link into the planner"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "who-it-is-for"
+        },
+        {
+          "type": "prose",
+          "source": "what-it-does"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-runs"
+        },
+        {
+          "type": "prose",
+          "source": "what-it-leaves-out"
+        },
+        {
+          "type": "prose",
+          "source": "who-runs-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "prose",
+          "source": "what-this-page-cannot-do",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact centred line that reads as the tool title",
+          "source": "tool"
+        },
+        {
+          "type": "tool",
+          "variant": "paper strip bench: one large paste field, one verb, the day",
+          "source": "tool",
+          "capability": "week-placer"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works",
+          "emphasis": "normal"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "variant": "plain titled rows, no icons",
+          "source": "limits"
+        },
+        {
+          "type": "faq",
+          "source": "limits"
+        },
+        {
+          "type": "actions",
+          "variant": "one quiet closing band whose verb returns to this page's too",
+          "source": "plan-this-week"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "week-placer",
+    "title": "Place a pasted week",
+    "jtbd": "Parse English free-time blocks and prioritized tasks, place higher-priority tasks into open blocks, and return a day-by-day week marking conflicts, leftover gaps, and unplaced tasks with reasons.",
+    "inputs": [
+      {
+        "id": "notes",
+        "kind": "text",
+        "label": "Free windows and tasks",
+        "placeholder": "America/New_York\\nTue 09:00-12:00 free\\nP1 Draft the brief 90m",
+        "required": true,
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Your week",
+      "description": "A day-by-day strip with placed tasks, conflicts, leftover gaps, and unplaced tasks with reasons, plus copy and download."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "notes": "America/New_York\\nTue 09:00-12:00 free\\nP1 Draft the brief 90m"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "Tue"
+          },
+          {
+            "kind": "contains",
+            "value": "Draft the brief"
+          }
+        ]
+      },
+      {
+        "id": "priority-order",
+        "given": {
+          "notes": "America/New_York\\nTue 09:00-12:00 free\\nP2 File receipts 60m\\nP1 Draft the brief 90m"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Draft the brief"
+          },
+          {
+            "kind": "contains",
+            "value": "P1"
+          },
+          {
+            "kind": "not-contains",
+            "value": "unplaced: Draft the brief"
+          }
+        ]
+      },
+      {
+        "id": "names-unplaced",
+        "given": {
+          "notes": "America/New_York\\nTue 09:00-10:00 free\\nP1 Long review 180m"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "unplaced"
+          },
+          {
+            "kind": "contains",
+            "value": "Long review"
+          },
+          {
+            "kind": "contains",
+            "value": "reason"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free week is parsed and placed in the browser. The notes are not uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Parse English free-time blocks and prioritized tasks, place higher-priority tasks into open blocks, and return a day-by-day week marking conflicts, leftover gaps, and unplaced tasks with reasons."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "5c262e3f86c44f0189eca1a064c710c03e990b22894a9ce38edaed9b0d328e89",
+  "assetPlan": [
+  {
+    "path": "/images/entities/length.svg",
+    "subject": "Week length",
+    "purpose": "",
+    "alt": "Week length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "length",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rewrite.svg",
+    "subject": "Cloud rewrite of messy notes",
+    "purpose": "",
+    "alt": "Cloud rewrite of messy notes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rewrite",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/where.svg",
+    "subject": "Where a cloud generation runs",
+    "purpose": "",
+    "alt": "Where a cloud generation runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "where",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/calendly.svg",
+    "subject": "Calendly",
+    "purpose": "",
+    "alt": "Calendly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "calendly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/motion.svg",
+    "subject": "Motion",
+    "purpose": "",
+    "alt": "Motion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "motion",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/reclaim.svg",
+    "subject": "Reclaim",
+    "purpose": "",
+    "alt": "Reclaim",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "reclaim",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#1b2a3a;--surface:#243648;--text:#f4f1ea;--accent:#e7a13a;--secondary:#d7cbb8;--on-accent:#1b2a3a;--surface-alt:#2c4156;--line:#3e5670;--radius:12px}html,body{background:var(--background);color:var(--text);font-family:var(--font)}h1,h2,h3{font-family:var(--headingFont);font-weight:650;letter-spacing:0}.ss-primary{background:var(--accent);color:var(--on-accent);min-height:48px;border-radius:10px;border:0}.ss-primary[aria-disabled=true]{opacity:.55}.ss-tool{background:var(--surface);border-radius:var(--radius);color:var(--text)}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "week-placer"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Planner",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Compare",
+        "href": "/compare/"
+      },
+      {
+        "label": "Methodology",
+        "href": "/methodology/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund request",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Scheduling Assistant is an independent site. It is not affiliated with Calendly, Motion, or Reclaim. A placed week is a planning aid, not advice."
+}

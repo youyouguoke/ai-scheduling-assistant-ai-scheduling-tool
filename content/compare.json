@@ -1,0 +1,116 @@
+{
+  "title": "AI Scheduling Assistant compared with calendar apps",
+  "description": "Where Calendly, Motion, and Reclaim are stronger, and what AI Scheduling Assistant does instead: a pasted week, with no calendar login.",
+  "h1": "Calendar apps do more than a pasted week",
+  "heroText": "Calendly, Motion, and Reclaim connect calendars and sell seats. AI Scheduling Assistant does not. It plans one pasted week and hands you text to copy. This page is independent and not affiliated with those brands.",
+  "ctas": [
+    {
+      "label": "Plan a week",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the method",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-rivals-are-stronger",
+      "title": "Where the calendar apps are stronger",
+      "body": "Facts below were read on 14 Aug 2026. A price that was not on the page that day is left out.",
+      "table": {
+        "caption": "What each calendar app publishes",
+        "columns": [
+          "App",
+          "Stronger at",
+          "Published free offer",
+          "Source read"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Calendly",
+              "Booking pages and a connected calendar for other people to pick a time",
+              "Free forever: one event type, one calendar connection, one-to-one booking, and a customizable booking page",
+              "14 Aug 2026"
+            ],
+            "status": "working",
+            "recordKey": "calendly",
+            "evidenceRefs": [
+              "ev_039"
+            ],
+            "observedAt": "2026-08-14",
+            "sourceUrl": "https://calendly.com/pricing"
+          },
+          {
+            "cells": [
+              "Motion",
+              "An AI task planner tied to a calendar, plus projects, docs, and team capacity on higher seats",
+              "A free trial, cancel anytime. Pro AI listed at $19 per seat per month and Business AI at $29 per seat per month on the monthly view, as of 28 Dec 2026",
+              "28 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "motion",
+            "evidenceRefs": [
+              "ev_040",
+              "ev_049"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.usemotion.com/pricing"
+          },
+          {
+            "cells": [
+              "Reclaim",
+              "Habits, tasks, and scheduling links written into a connected calendar, with a free Lite seat that does not expire",
+              "Starter at $12 per seat per month, or $10 per seat per month billed yearly, on the machine-readable pricing file updated 9 Jul 2026",
+              "14 Aug 2026"
+            ],
+            "status": "working",
+            "recordKey": "reclaim",
+            "evidenceRefs": [
+              "ev_041",
+              "ev_046"
+            ],
+            "observedAt": "2026-08-14",
+            "sourceUrl": "https://reclaim.ai/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "what-this-tool-does",
+      "title": "What this planner does instead",
+      "body": "The difference is the input, not a score. You paste free windows and tasks. You do not connect a calendar.",
+      "items": [
+        {
+          "title": "No seat and no calendar login",
+          "body": "There is no calendar login and no seat. The week is text. [Plan it on the first screen](/)."
+        },
+        {
+          "title": "Rules you can audit",
+          "body": "Overlaps and leftover gaps follow published rules on [the method page](/methodology/), not a hidden ranking of apps."
+        },
+        {
+          "title": "Paid weeks, not seats",
+          "body": "A longer saved week is a generation allowance on [plans](/pricing/), not a per-seat calendar license."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Scheduling Assistant compared with calendar apps",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant"
+    }
+  }
+}

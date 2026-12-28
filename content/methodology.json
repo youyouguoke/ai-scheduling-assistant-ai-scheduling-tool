@@ -1,0 +1,88 @@
+{
+  "title": "AI Scheduling Assistant: how a week is marked",
+  "description": "How AI Scheduling Assistant marks conflicts, leftover gaps, and unplaced tasks when it places priority tasks into open slots.",
+  "h1": "How conflicts and open slots are marked",
+  "heroText": "The free planner is a rule set on your device. The same notes produce the same week. A cloud generation rewrites messy English into those same notes, then uses this rule set.",
+  "ctas": [
+    {
+      "label": "Try the rules",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "conflict-rules",
+      "title": "Conflict rules",
+      "body": "A conflict is two claims on the same minutes. The week marks both and does not drop either without a reason.",
+      "steps": [
+        {
+          "title": "Overlap inside a window",
+          "body": "If two tasks are fixed to the same minutes, both stay on that day under Conflicts. Neither is silently moved."
+        },
+        {
+          "title": "Priority decides the open slot",
+          "body": "When only one task can take a free window, the lower priority number wins. The other task is unplaced, with the reason that a higher-priority task took the slot."
+        },
+        {
+          "title": "A window shorter than the task",
+          "body": "The task is not split. It is listed as unplaced because no open slot is long enough."
+        },
+        {
+          "title": "A broken range",
+          "body": "A range that ends before it starts, or a line with no day, is skipped and named. It is not treated as an all-day block."
+        }
+      ]
+    },
+    {
+      "id": "open-slot-rules",
+      "title": "Open slot rules",
+      "body": "An open slot is a free window no placed task has taken. Leftover minutes stay visible so you can see the gap.",
+      "items": [
+        {
+          "title": "Order of placement",
+          "body": "Tasks are placed by priority, then by the order you wrote them. The first fitting window on an allowed day is used."
+        },
+        {
+          "title": "Leftover gaps",
+          "body": "Minutes left in a free window after a task is placed are marked as a leftover gap, not filled with a later task of lower priority unless that task fits."
+        },
+        {
+          "title": "Buffer is yours to write",
+          "body": "The planner does not insert a buffer. Shorten the free window if you need minutes between tasks."
+        },
+        {
+          "title": "One time zone",
+          "body": "Clock times are compared as written. Name the time zone in the notes. No conversion is applied."
+        },
+        {
+          "title": "Copy the marked week",
+          "body": "The result is shareable text: placed tasks, conflicts, leftover gaps, and unplaced tasks. [Run it on a real week](/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a cloud generation use different rules?",
+      "answer": "No. A cloud generation only rewrites messy notes into free windows and tasks. Placement still follows the conflict rules and open slot rules on this page."
+    },
+    {
+      "question": "Why was a task left unplaced?",
+      "answer": "The week names the reason: no open slot long enough, a missing duration, a skipped line, or a higher-priority task that took the only fitting window."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How AI Scheduling Assistant marks conflicts and open slots",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant"
+    }
+  }
+}

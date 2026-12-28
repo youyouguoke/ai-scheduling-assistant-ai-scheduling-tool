@@ -1,0 +1,87 @@
+{
+  "title": "AI Scheduling Assistant sets these terms of use",
+  "description": "How AI Scheduling Assistant may be used to build a weekly schedule from pasted tasks, and how paid cloud generations are sold.",
+  "h1": "Terms of use",
+  "heroText": "These terms apply to the free week planner and to paid cloud generations. It is an independent site run by its owner. It is not affiliated with Calendly, Motion, or Reclaim.",
+  "ctas": [
+    {
+      "label": "Plan a week from pasted text",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-receive",
+      "title": "What you receive",
+      "body": "You paste English free-time blocks and prioritized tasks. Higher-priority tasks are placed into open blocks first.",
+      "items": [
+        {
+          "title": "Weekly schedule",
+          "body": "You get a day-by-day weekly schedule for the week you described."
+        },
+        {
+          "title": "Conflicts",
+          "body": "Conflicts, leftover gaps, and unplaced tasks are listed with a reason."
+        },
+        {
+          "title": "Shareable text",
+          "body": "The result is shareable text you can copy. It does not log into a calendar or send invitations."
+        }
+      ]
+    },
+    {
+      "id": "your-responsibilities",
+      "title": "Your responsibilities",
+      "body": "You are responsible for the text you paste and for how you use the plan.",
+      "items": [
+        {
+          "title": "Not advice",
+          "body": "The plan is a layout of your text. It is not legal, medical, or employment advice."
+        },
+        {
+          "title": "Right to share",
+          "body": "Do not send another person's private schedule to the server unless you may share it."
+        },
+        {
+          "title": "Other products",
+          "body": "Notes on other products are on [Compare](/compare/). They do not change these terms."
+        }
+      ]
+    },
+    {
+      "id": "paid-generations",
+      "title": "Paid generations",
+      "body": "Cloud generations are sold on paid plans only, with no free trial, taste, or credit. Prices are on [Pricing](/pricing/), and cancellation rules are on [Refunds](/refunds/).",
+      "items": [
+        {
+          "title": "Where text is processed",
+          "body": "Where a paste is processed is explained in the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of use",
+    "description": "How AI Scheduling Assistant may be used to build a weekly schedule from pasted tasks, and how paid cloud generations are sold.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/terms/"
+  }
+}

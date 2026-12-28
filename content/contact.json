@@ -1,0 +1,34 @@
+{
+  "title": "Contact AI Scheduling Assistant",
+  "description": "Write to AI Scheduling Assistant about a wrong week, a missing feature, a plan, or a deletion request. Use the form on this page.",
+  "h1": "Write about a week or a plan",
+  "heroText": "Use the form on this page. The site keeps the message for its owner. Say whether it is a wrong result, a missing feature, a paid plan or billing question, or a privacy or deletion request.",
+  "ctas": [
+    {
+      "label": "Back to the planner",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "For a wrong week, paste the input and the result you expected. For billing, name the plan and the date of the charge. For deletion, say which saved week or account email should go."
+    },
+    {
+      "id": "what-this-page-cannot-do",
+      "title": "What this page cannot do",
+      "body": "It cannot connect a calendar, change another company's booking page, or refund a charge from this form. Eligibility is on [refunds](/refunds/). A receipt question goes through the billing portal from [plans](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact AI Scheduling Assistant",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Scheduling Assistant"
+    }
+  }
+}
