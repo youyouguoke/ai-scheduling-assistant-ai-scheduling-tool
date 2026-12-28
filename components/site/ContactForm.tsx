@@ -40,7 +40,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       <input id="contact-email" name="email" type="email" required autoComplete="email" />
       <label htmlFor="contact-message">{strings.contactMessage}</label>
       <textarea id="contact-message" name="message" rows={6} required />
-      <button type="submit" disabled={sending} aria-busy={sending || undefined}>
+      <button type="submit" className="ss-primary" disabled={sending} aria-busy={sending || undefined}>
         {sending ? strings.contactSending : strings.contactSend}
       </button>
       <p data-shipsite-status role="status" aria-live="polite">{status}</p>

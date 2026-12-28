@@ -26,11 +26,11 @@
         },
         {
           "title": "Studio",
-          "body": "Recommended for a month of saved weeks. Opens at $18 a month. Yearly view: $15 a month, save 17%, billed $180 yearly. 120 cloud generations a month."
+          "body": "Recommended for a month of saved weeks. Opens at $18 a month. 120 cloud generations a month — roughly four planned days for every week of the month."
         },
         {
           "title": "14-Day Pass",
-          "body": "For one busy stretch, not a subscription. $6 once. Lasts 14 days, with 12 cloud generations over 14 days."
+          "body": "For one busy stretch, not a subscription. 12 cloud generations while the pass runs."
         }
       ]
     },
@@ -117,7 +117,7 @@
     },
     {
       "question": "Is the 14-Day Pass a subscription?",
-      "answer": "No. It is a one-time purchase. It ends after 14 days and does not renew. A monthly or yearly plan renews until you cancel it."
+      "answer": "No. It is a one-time purchase that does not renew, and cloud generations stop when it ends. A monthly or yearly plan renews until you cancel it."
     }
   ],
   "schema": {

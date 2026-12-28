@@ -53,6 +53,7 @@ export function WeekDesk({ strings }: Props) {
     setWeek(null);
     setError(null);
     setCopied(false);
+    setWorking(true);
   }
 
   function undoSample() {
@@ -106,7 +107,7 @@ export function WeekDesk({ strings }: Props) {
               <textarea
                 id={fieldId}
                 data-tool-input="notes"
-                rows={8}
+                rows={6}
                 value={notes}
                 placeholder={strings.notesPlaceholder}
                 aria-invalid={error ? true : undefined}
@@ -136,27 +137,7 @@ export function WeekDesk({ strings }: Props) {
             </div>
           </Fields>
         }
-      >
-        <PrimaryAction
-          data-jtbd-action="plan-week"
-          aria-disabled={ready ? undefined : true}
-          aria-busy={working ? true : undefined}
-          onClick={start}
-          hint={strings.needNotes}
-        >
-          {working ? strings.placing : ready ? strings.planWeek : strings.needNotes}
-        </PrimaryAction>
-        {working ? (
-          <div className="desk-progress" role="progressbar" aria-valuemin={0} aria-valuemax={1} aria-valuenow={0} aria-label={strings.progressAria}>
-            <span data-tool-status="">{strings.placing}</span>
-          </div>
-        ) : null}
-        {error ? (
-          <p className="desk-error" role="alert" data-tool-status="">
-            {errorText}
-          </p>
-        ) : null}
-        {week ? (
+        result={week ? (
           <div className="desk-result" data-tool-output="">
             {week.note ? (
               <p className="desk-note" data-tool-status="">
@@ -220,7 +201,7 @@ export function WeekDesk({ strings }: Props) {
               </button>
               <button
                 type="button"
-                className="desk-text"
+                className="desk-quiet"
                 onClick={() => {
                   setNotes("");
                   setWeek(null);
@@ -232,6 +213,26 @@ export function WeekDesk({ strings }: Props) {
               </button>
             </div>
           </div>
+        ) : undefined}
+      >
+        <PrimaryAction
+          data-jtbd-action="plan-week"
+          aria-disabled={ready ? undefined : true}
+          aria-busy={working ? true : undefined}
+          onClick={start}
+          hint={strings.needNotes}
+        >
+          {working ? strings.placing : ready ? strings.planWeek : strings.needNotes}
+        </PrimaryAction>
+        {working ? (
+          <div className="desk-progress" role="progressbar" aria-valuemin={0} aria-valuemax={1} aria-valuenow={0} aria-label={strings.progressAria}>
+            <span data-tool-status="">{strings.placing}</span>
+          </div>
+        ) : null}
+        {error ? (
+          <p className="desk-error" role="alert" data-tool-status="">
+            {errorText}
+          </p>
         ) : null}
         <div className="desk-sample" data-shipsite-sample="">
           {sampleOn ? (

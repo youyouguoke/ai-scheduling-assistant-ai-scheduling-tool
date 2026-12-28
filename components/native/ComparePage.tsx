@@ -13,7 +13,7 @@ export function ComparePage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
           <div className="page-ctas">
-            <a className="ss-button" href="/#tool">Plan a week</a>
+            <a className="ss-secondary" href="/#tool">Plan a week</a>
             <a className="ss-quiet-link" href="/methodology/">Read the method</a>
           </div>
         </div>
@@ -35,7 +35,7 @@ export function ComparePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
         <div className="page-close">
-          <a className="ss-button" href="/#tool">Plan a week now</a>
+          <a className="ss-secondary" href="/#tool">Plan a week now</a>
         </div>
       </main>
       <SiteFooter config={config} />

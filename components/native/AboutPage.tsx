@@ -29,7 +29,7 @@ export function AboutPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
         <div className="page-close">
-          <a className="ss-button" href="/#tool">Plan a free week</a>
+          <a className="ss-secondary" href="/#tool">Plan a free week</a>
         </div>
       </main>
       <SiteFooter config={config} />

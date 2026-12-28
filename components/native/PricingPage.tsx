@@ -16,7 +16,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <div className="page-head">
-          <h1>{content.h1}</h1>
+          <h1 className="text-display">{content.h1}</h1>
           <p className="page-lede">{inline(content.heroText)}</p>
         </div>
         {plans ? (
@@ -90,7 +90,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
         <div className="page-close">
-          <a className="ss-button" href="/#tool">Plan a free week</a>
+          <a className="ss-secondary" href="/#tool">Plan a free week</a>
         </div>
       </main>
       <SiteFooter config={config} />

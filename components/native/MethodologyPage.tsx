@@ -35,7 +35,7 @@ export function MethodologyPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
         <div className="page-close">
-          <a className="ss-button" href="/#tool">Place tasks in a week</a>
+          <a className="ss-secondary" href="/#tool">Place tasks in a week</a>
         </div>
       </main>
       <SiteFooter config={config} />

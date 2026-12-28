@@ -87,6 +87,27 @@
 .page-lede, .legal-lede { color: var(--secondary); font-size: var(--step-1, 1.1rem); max-width: 62ch; }
 .tool-copy p, .tool-copy { max-width: 62ch; }
 
+/* One control look on every page: primary fill, secondary outline, quiet text — same radius. */
+.ss-quiet-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  border-radius: var(--radius-control);
+  color: var(--secondary); text-decoration: underline;
+}
+.ss-quiet-link:hover { color: var(--text); }
+.ss-plan-periods, .ss-plan-periods > label { border-radius: var(--radius-control); }
+.ss-plan-features > li { font-size: var(--step--1); }
+
+/* The tool's main control leads its panel instead of sitting small beside it. */
+.ss-action > button { min-inline-size: min(100%, 24rem); }
+
+/* Wide screens read plan features at a comfortable measure: two plan columns, not four. */
+@container ss-four-plans (min-width: 70rem) {
+  .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Reading text keeps one measure (45–90 characters a line), also beside an aside. */
+.ss-body .ss-flow > :is(p, ul, ol, dl, blockquote, details) { max-inline-size: 80ch; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
