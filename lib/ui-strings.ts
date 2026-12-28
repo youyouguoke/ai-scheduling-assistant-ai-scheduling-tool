@@ -26,7 +26,7 @@ const primary = {
   weekStartSunday: "Sunday",
   planWeek: "Plan this week",
   addNotes: "Paste notes first",
-  chooseFile: "Choose a notes file",
+  chooseFile: "Choose file (.txt notes)",
   placing: "Placing tasks…",
   planning: "Placing tasks…",
   stopPlanning: "Stop",
