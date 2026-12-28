@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-f3a53386-037-ai-scheduling-a.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-scheduling-assistant-preview"
+database_id = "3f5936a9-7bfd-4b59-b826-7b973e5e7433"
+
 [env.production]
 name = "ai-scheduling-assistant-ai-scheduling-too"
 workers_dev = true
@@ -61,3 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-f3a53386-037-ai-scheduling-a.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-scheduling-assistant-production"
+database_id = "a5512565-2ace-4628-a60c-9a5db460369a"

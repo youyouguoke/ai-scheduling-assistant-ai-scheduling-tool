@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and the size class of the input) so the operator can see whether the planner is working. The notes you paste stay in the browser tab."
+    },
+    {
       "id": "on-your-device",
       "title": "On your device",
       "body": "The free planner reads only the one paste you give it.",

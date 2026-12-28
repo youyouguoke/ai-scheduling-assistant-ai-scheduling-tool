@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-const cspManifestCache = new WeakMap();
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleSiteApi } from "./backend/site-api.mjs";
+
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -202,6 +204,14 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const apiPath = new URL(request.url).pathname;
+    if (apiPath.startsWith("/api/auth/")) {
+      // The kit returns null before the broker secrets are bound; a null
+      // fetch response throws 1101. Answer with an honest not-ready config
+      // so the page's sign-in area stays wired and merely reports it.
+      return (await handleShipsiteAuth(request, env)) ?? new Response(JSON.stringify({ sign_in_ready: false }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    }
+    if (apiPath.startsWith("/api/")) return handleSiteApi(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

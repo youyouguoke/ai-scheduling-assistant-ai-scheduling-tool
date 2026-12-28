@@ -4,21 +4,90 @@
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skip: "Skip to content",
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  mainNav: "Pages",
+  navLabel: "Pages",
+  footerNav: "Footer",
+  homeLink: "AI Scheduling Assistant home",
+  accountMenu: "Account",
+
+  notesLabel: "Paste free time and tasks",
+  notesHint: "One line for the time zone, then free windows and tasks.",
+  notesPlaceholder: "America/New_York\nTue 09:00-12:00 free\nP1 Draft the brief 90m",
+  moreOptions: "More options",
+  weekStartLabel: "Week starts",
+  weekStartMonday: "Monday",
+  weekStartSunday: "Sunday",
+  planWeek: "Plan this week",
+  addNotes: "Paste notes first",
+  chooseFile: "Choose a notes file",
+  placing: "Placing tasks…",
+  planning: "Placing tasks…",
+  stopPlanning: "Stop",
+  planningStatus: "Reading windows and placing higher-priority tasks first.",
+  copyWeek: "Copy the week",
+  copied: "Copied",
+  copiedWeek: "Copied",
+  downloadWeek: "Download .txt",
+  downloadTxt: "Download .txt",
+  startOver: "Start over",
+  clear: "Start over",
+  weekTitle: "Placed week",
+  weekSummary: "{placed} placed, {unplaced} unplaced",
+  toolLabel: "Week planner",
+  dropHint: "or drop a .txt file",
+  needNotes: "Paste notes",
+  place: "Place by priority",
+  reason: "reason",
+  copy: "Copy week",
+  open: "Open",
+  unplaced: "Unplaced",
+  privacyLine: "Notes stay in this browser. Nothing is uploaded.",
+  unreadableNotes: "These notes could not be read. Add a time zone, a free window, and a task.",
+  sampleLabel: "Sample",
+  trySample: "Try this sample",
+  sampleCaption: "A pasted Tuesday window, placed as a paper strip.",
+  sampleNotes: "America/New_York\nTue 09:00-12:00 free\nP1 Draft the brief 90m",
+  sampleUndo: "Undo sample",
+  emptyNotes: "Paste free windows and tasks before planning the week.",
+  noWindows: "No free window was found. Add a line such as Tue 09:00-12:00 free.",
+  noTasks: "No task was found. Add a line such as P1 Draft the brief 90m.",
+  badZone: "That time zone is not recognized. Use a name such as America/New_York.",
+  placeFailed: "The week could not be placed. Check the notes and try again.",
+  conflictMark: "Conflict",
+  gapMark: "Gap",
+  unplacedHeading: "Unplaced",
+  placedCount: "{count} placed",
+  gapCount: "{count} gaps",
+  unplacedCount: "{count} unplaced",
+  zoneLabel: "Time zone",
+  weekAria: "Placed week",
+  progressAria: "Placing the week",
+  placedAria: "Placed",
+  conflictAria: "Conflicts with another task",
+  gapAria: "Open time left in the window",
+
+  contactEmail: "Email",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message stored. A reply goes to the email you gave.",
+  contactFailed: "The message was not stored. Try again in a moment.",
+  contactEmailInvalid: "Enter an email so a reply can reach you.",
+  contactMessageMissing: "Write a message before sending.",
+
+  priceMonthly: "Monthly",
+  priceYearly: "Yearly",
+  perMonth: "/mo",
+  billedYearly: "billed yearly",
+  currentPlan: "Current plan",
+  notConnected: "Checkout is not connected yet.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
