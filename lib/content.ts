@@ -79,6 +79,7 @@ export type PageContent = {
   closingLine?: string;
   closingAction?: string;
   schema?: Record<string, unknown>;
+  lastUpdated?: string;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];

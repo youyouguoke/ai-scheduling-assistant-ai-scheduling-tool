@@ -1,1 +1,18 @@
-{}
+{
+  "/images/week-strip.png": {
+    "width": 520,
+    "height": 340,
+    "variants": [
+      {
+        "src": "/images/derived/week-strip.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/week-strip.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

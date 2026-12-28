@@ -18,6 +18,16 @@ export function LegalPage({ content, config }: NativeRouteProps) {
           {(content.sections ?? []).map((section) => (
             <Section key={section.id} id={section.id} title={section.title}>
               {section.body ? inline(section.body) : null}
+              {section.steps?.length ? (
+                <ol className="rule-list">
+                  {section.steps.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>{" "}
+                      <span>{inline(item.body)}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               {section.items?.map((item) => (
                 <div key={item.title} className="legal-item">
                   <h3>{item.title}</h3>
@@ -33,6 +43,19 @@ export function LegalPage({ content, config }: NativeRouteProps) {
             <Section id="faq" title="Questions">
               <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
             </Section>
+          ) : null}
+          {content.ctas?.length ? (
+            <div className="page-close">
+              {content.ctas.map((cta) => (
+                <a
+                  key={cta.href}
+                  className={cta.primary ? "ss-primary" : "ss-secondary"}
+                  href={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
+            </div>
           ) : null}
         </article>
       </main>

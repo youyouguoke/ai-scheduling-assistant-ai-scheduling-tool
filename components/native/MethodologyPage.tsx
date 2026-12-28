@@ -20,7 +20,17 @@ export function MethodologyPage({ content, config }: NativeRouteProps) {
               <ol className="rule-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong>
+                    <strong>{item.title}</strong>{" "}
+                    <span>{inline(item.body)}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {section.steps?.length ? (
+              <ol className="rule-list">
+                {section.steps.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>{" "}
                     <span>{inline(item.body)}</span>
                   </li>
                 ))}
