@@ -5,46 +5,6 @@
   "heroText": "These plans are for someone who already planned a week and wants to save it, stretch it, or have messy notes rewritten before they are placed. The cards carry every price and every generation count.",
   "ctas": [
     {
-      "label": "Get Plus",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Plus yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get the 14-Day Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pass-14",
-      "provider": "stripe"
-    },
-    {
       "label": "Plan a free week",
       "href": "/",
       "primary": false

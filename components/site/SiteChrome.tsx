@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "../AccountArea";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -43,12 +42,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {nav.map((item) => (
             <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
-          <AccountArea layout="list" />
-        </div>
+          </div>
       </details>
-      <div className="bar-account">
-        <AccountArea />
-      </div>
     </header>
   );
 }
