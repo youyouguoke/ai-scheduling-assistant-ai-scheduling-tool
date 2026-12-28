@@ -97,7 +97,6 @@ export function WeekDesk({ strings }: Props) {
   return (
     <div data-tool="week-placer" data-capability="week-placer" data-operation="place-week" data-state={state} data-error={error ?? undefined}>
       <ToolFrame
-        id="tool"
         label={strings.toolLabel}
         state={state}
         error={error ?? undefined}

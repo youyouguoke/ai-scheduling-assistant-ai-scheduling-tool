@@ -1,7 +1,11 @@
 {
   "title": "AI Scheduling Assistant: free week planner",
   "description": "AI Scheduling Assistant places prioritized tasks into free windows and returns a copyable week. Free on your device, with no calendar login.",
-  "h1": "AI scheduling assistant for a pasted week",
+  "h1": "Free week planner: paste notes, get your week",
+  "heroHint": "This AI scheduling assistant sorts your pasted tasks into your free windows and returns a copyable week.",
+  "closingTitle": "Start with the week you have",
+  "closingLine": "Paste your free windows and tasks, and the planner places them into a copyable week.",
+  "closingAction": "Plan my week",
   "heroText": "Paste English free windows and prioritized tasks. This AI scheduling assistant places higher-priority tasks into open slots and returns a day-by-day week. The free result is made on your device, with no sign-in and no count. Nothing on that path is uploaded.",
   "ctas": [
     {
@@ -17,7 +21,7 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "your-week",
       "title": "Your week",
       "body": "An empty planner waits for English lines. A finished week stays on this page until you replace the notes."
     },
