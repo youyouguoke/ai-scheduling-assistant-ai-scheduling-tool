@@ -40,11 +40,16 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
   "https://cloudflareinsights.com",
+  "https://c.clarity.ms",
+  "https://k.clarity.ms",
+  "https://y.clarity.ms",
+  "https://l.clarity.ms",
 ];
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
@@ -248,10 +253,21 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    // Production HTML always names the analytics tag hosts and their reporting
+    // hosts. This runs after the optional hashed script-src so that directive
+    // is merged, not replaced. A page with no script-src yet gets one that
+    // still allows the site's own scripts (no restrictive default-src).
+    if (env.SHIPSITE_ENVIRONMENT === "production" && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      const policy = headers.get("Content-Security-Policy") ?? "";
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      const extra = Array.isArray(manifest?.hosts) ? manifest.hosts : [];
+      const hasConnect = /(?:^|;)\s*connect-src\s/i.test(policy);
+      const hasScript = /(?:^|;)\s*script-src\s/i.test(policy);
+      const hasDefault = /(?:^|;)\s*default-src\s/i.test(policy);
+      const patched = hasConnect || hasScript || hasDefault
+        ? `${policy}${hasConnect ? "" : "; connect-src 'self'"}${hasScript || hasDefault ? "" : "; script-src 'self' 'unsafe-inline' blob: data:"}`
+        : `${policy}; script-src 'self' 'unsafe-inline' blob: data:; connect-src 'self'`;
+      headers.set("Content-Security-Policy", withMeasurementHosts(patched, extra));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });

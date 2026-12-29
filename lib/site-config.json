@@ -960,7 +960,13 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-XZNBDDGBWW"
+    "ga4": "G-XZNBDDGBWW",
+    "clarity": "100kreeoyhu",
+    "gtm": "GTM-NS39W9HH",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aischeduleassistant.app"
+    }
   },
   "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }
