@@ -6,12 +6,12 @@
   "heroHint": "This AI scheduling assistant sorts your pasted tasks into your free windows and returns a copyable week.",
   "closingTitle": "Start with the week you have",
   "closingLine": "Paste your free windows and tasks, and the planner places them into a copyable week.",
-  "closingAction": "Plan my week",
+  "closingAction": "Paste free time and tasks",
   "heroText": "Paste English free windows and prioritized tasks. This AI scheduling assistant places higher-priority tasks into open slots and returns a day-by-day week. The free result is made on your device, with no sign-in and no count. Nothing on that path is uploaded.",
   "ctas": [
     {
-      "label": "Plan my week",
-      "href": "/",
+      "label": "Paste free time and tasks",
+      "href": "/#tool",
       "primary": true
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "plan-this-week",
       "title": "Place this week's tasks",
-      "body": "Paste the free windows you already have. [Plan my week](/)."
+      "body": "Paste the free windows you already have. [Paste free time and tasks](/#tool)."
     }
   ],
   "faq": [

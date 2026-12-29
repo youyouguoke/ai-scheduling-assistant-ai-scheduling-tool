@@ -135,51 +135,57 @@ export function WeekDesk({ strings }: Props) {
                 choose={strings.chooseFile}
               />
             </div>
+            <PrimaryAction
+              data-jtbd-action="plan-week"
+              aria-disabled={ready ? undefined : true}
+              aria-busy={working ? true : undefined}
+              onClick={start}
+              hint={strings.needNotes}
+            >
+              {working ? strings.placing : ready ? strings.planWeek : strings.needNotes}
+            </PrimaryAction>
+            {working ? (
+              <div className="desk-progress" role="progressbar" aria-valuemin={0} aria-valuemax={1} aria-valuenow={0} aria-label={strings.progressAria}>
+                <span data-tool-status="">{strings.placing}</span>
+              </div>
+            ) : null}
+            {error ? (
+              <p role="alert" data-tool-status="">{errorText}</p>
+            ) : null}
           </Fields>
         }
         result={week ? (
-          <div className="desk-result" data-tool-output="">
-            {week.note ? (
-              <p className="desk-note" data-tool-status="">
-                {week.note}
-              </p>
-            ) : null}
-            {week.timezone ? <p className="desk-zone" data-tool-status="">{week.timezone}</p> : null}
+          <div className="week" data-tool-output="">
+            {week.note ? <p className="week-meta" data-tool-status="">{week.note}</p> : null}
+            {week.timezone ? <p className="week-meta" data-tool-status="">{week.timezone}</p> : null}
             {week.days.length ? (
-            <ol className="desk-strip" aria-label={strings.weekAria}>
-              {week.days.map((day) => (
-                <li key={day.day} className="desk-day" data-day={day.day}>
-                  <h3>{day.name}</h3>
-                  {day.windows.length === 0 ? <p className="desk-empty-day">{strings.noWindows}</p> : null}
-                  <ul>
-                    {day.blocks.map((block, index) => (
-                      <li
-                        key={`${day.day}-${index}`}
-                        data-kind={block.kind === "task" && block.conflict ? "conflict" : block.kind}
-                      >
-                        <span className="desk-time">
-                          {formatMinutes(block.start)}-{formatMinutes(block.end)}
-                        </span>
-                        {block.kind === "task" ? (
-                          <span className="desk-title">
-                            {block.priority ? `P${block.priority} ` : ""}
-                            {block.title}
+              <ol aria-label={strings.weekAria}>
+                {week.days.map((day) => (
+                  <li key={day.day} className="week-day" data-day={day.day}>
+                    <h3>{day.name}</h3>
+                    {day.windows.length === 0 ? <p>{strings.noWindows}</p> : null}
+                    <ul>
+                      {day.blocks.map((block, index) => (
+                        <li
+                          key={`${day.day}-${index}`}
+                          className={block.kind === "task" && block.conflict ? "conflict" : block.kind === "gap" ? "gap" : undefined}
+                        >
+                          <span>{formatMinutes(block.start)}-{formatMinutes(block.end)}</span>
+                          <span>
+                            {block.kind === "task"
+                              ? `${block.priority ? `P${block.priority} ` : ""}${block.title}`
+                              : strings.gapMark}
                           </span>
-                        ) : (
-                          <span className="desk-title">{strings.gapMark}</span>
-                        )}
-                        {block.kind === "task" && block.conflict ? (
-                          <span className="desk-mark">{strings.conflictMark}</span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+                          {block.kind === "task" && block.conflict ? <span>{strings.conflictMark}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
             ) : null}
             {week.unplaced.length > 0 ? (
-              <div className="desk-unplaced">
+              <div className="unplaced">
                 <h3>{strings.unplaced}</h3>
                 <ul>
                   {week.unplaced.map((item) => (
@@ -215,26 +221,7 @@ export function WeekDesk({ strings }: Props) {
           </div>
         ) : undefined}
       >
-        <PrimaryAction
-          data-jtbd-action="plan-week"
-          aria-disabled={ready ? undefined : true}
-          aria-busy={working ? true : undefined}
-          onClick={start}
-          hint={strings.needNotes}
-        >
-          {working ? strings.placing : ready ? strings.planWeek : strings.needNotes}
-        </PrimaryAction>
-        {working ? (
-          <div className="desk-progress" role="progressbar" aria-valuemin={0} aria-valuemax={1} aria-valuenow={0} aria-label={strings.progressAria}>
-            <span data-tool-status="">{strings.placing}</span>
-          </div>
-        ) : null}
-        {error ? (
-          <p className="desk-error" role="alert" data-tool-status="">
-            {errorText}
-          </p>
-        ) : null}
-        <div className="desk-sample" data-shipsite-sample="">
+        <div data-shipsite-sample="">
           {sampleOn ? (
             <button type="button" className="ss-secondary" onClick={undoSample}>
               {strings.sampleUndo}
@@ -244,7 +231,7 @@ export function WeekDesk({ strings }: Props) {
               {strings.trySample}
             </button>
           )}
-          <p className="desk-sample-credit" data-shipsite-example-credit="">
+          <p data-shipsite-example-credit="">
             Sample notes in the style of “The Gift of the Magi” by O. Henry (public domain; Project Gutenberg eBook #7256).
           </p>
         </div>
