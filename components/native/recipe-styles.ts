@@ -5,7 +5,7 @@
 // execute or cover the page are not allowed in it.
 export const recipeStyles: string = `
 :root{
-  --background:#1b2a3a;--surface:#243648;--text:#f4f1ea;--text-muted:#d7cbb8;
+  --background:#1b2a3a;--surface:#243648;--field-line:#7289a0;--text:#f4f1ea;--text-muted:#d7cbb8;
   --accent:#e7a13a;--on-accent:#1b2a3a;--secondary:#d7cbb8;--surface-alt:#2c4156;
   --line:#3e5670;--radius:12px;--radius-control:10px;
   --paper:#f4f1ea;--paper-ink:#1b2a3a;--conflict:#c45c26;--gap:#c8d4c0;
@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--headingFont);font-weight:650;letter-spacing:0}
 .desk h1{font-size:1.35rem;margin:0 0 12px;text-wrap:balance}
 .desk-field{display:block}
 .desk-field span{display:block;margin-bottom:6px}
-.desk-field textarea{width:100%;min-height:148px;background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+.desk-field textarea{width:100%;min-height:148px;background:var(--surface-alt);color:var(--text);border:2px solid var(--field-line);border-radius:10px;padding:12px;font:inherit}
 .desk-actions{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .desk-actions button{min-height:48px;border-radius:10px;border:0;padding:0 18px;font:inherit;cursor:pointer}
 .desk-run{background:var(--accent);color:var(--on-accent);font-weight:650}
