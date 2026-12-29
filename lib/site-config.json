@@ -959,5 +959,8 @@
       "payment_platform"
     ]
   },
+  "analyticsTags": {
+    "ga4": "G-XZNBDDGBWW"
+  },
   "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }

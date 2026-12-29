@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
+import { AnalyticsTags } from "@/components/site/AnalyticsTags";
 import "./frame.css";
 import "./globals.css";
 
@@ -85,6 +86,7 @@ export default function NotFound() {
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body>
+        <AnalyticsTags />
         {/* The 404 wears the site's chrome: the kit's header and footer with the site's brand, nav and footer
             groups, painted by app/frame.css and the site's app/globals.css (Key Finder, 2026-12-11: a bare
             <header> and an unstyled list). The site may render its own SiteHeader and SiteFooter here instead. */}

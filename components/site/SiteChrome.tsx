@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
 function current(pathname: string | null, href: string): boolean {
