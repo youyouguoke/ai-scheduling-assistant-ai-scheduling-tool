@@ -28,5 +28,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // PageRenderer and not-found each render <html>/<body> and mount the
+  // analytics loader once inside that body. A sibling here sits outside it.
   return children;
 }

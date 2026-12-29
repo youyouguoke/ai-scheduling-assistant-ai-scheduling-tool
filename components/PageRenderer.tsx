@@ -12,6 +12,7 @@ import { shareCard } from "../lib/share-card";
 import { nativeRoutes } from "./native/registry";
 import { AnalyticsTags } from "./site/AnalyticsTags";
 
+
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
 // their file inputs. A reload loses the in-memory files even if text survives.
@@ -423,7 +424,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
+            code (owner 2026-11-20); QA measures each outcome. The analytics
+            loader is mounted once here, inside this body. */}
         <AnalyticsTags />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>

@@ -22,52 +22,7 @@
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleSiteApi } from "./backend/site-api.mjs";
 
-
-// The site's analytics report through its own Content-Security-Policy. A
-// feature that reaches another host (sign-in, payments, a model download)
-// adds that host to the header's connect-src or script-src; the measurement
-// hosts stay beside it, whatever else the header names. Pitch Changer
-// (2026-12-10): the build that turned sign-in on wrote `connect-src 'self'`
-// plus Google's sign-in hosts, and every GA4 and Plausible hit was refused
-// while the page still carried both tags. withMeasurementHosts runs on the
-// final header, so the header can grow anywhere above it. A directive the
-// header leaves out allows everything already; with default-src only, the
-// directive is spelled out from it. Must stay a superset of what
-// shared/measurement-csp.ts reads on the live page.
-const MEASUREMENT_SCRIPT_HOSTS = [
-  "https://www.googletagmanager.com", "https://*.googletagmanager.com",
-  "https://www.google-analytics.com", "https://*.google-analytics.com",
-  "https://www.clarity.ms", "https://*.clarity.ms",
-  "https://static.cloudflareinsights.com",
-  "https://plausible.io",
-];
-const MEASUREMENT_CONNECT_HOSTS = [
-  ...MEASUREMENT_SCRIPT_HOSTS,
-  "https://*.analytics.google.com", "https://www.google.com",
-  "https://cloudflareinsights.com",
-];
-
-/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
-export function withMeasurementHosts(policy, extraHosts = []) {
-  const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
-  const named = (name) => parts.findIndex((part) => part.split(/\s+/)[0].toLowerCase() === name);
-  const fallback = named("default-src");
-  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
-    let at = named(directive);
-    if (at < 0) {
-      if (fallback < 0) continue;
-      parts.push(`${directive} ${parts[fallback].split(/\s+/).slice(1).join(" ")}`.trim());
-      at = parts.length - 1;
-    }
-    const [name, ...sources] = parts[at].split(/\s+/);
-    const kept = sources.filter((source) => source.toLowerCase() !== "'none'");
-    const have = new Set(kept.map((source) => source.toLowerCase()));
-    const added = [...hosts, ...extraHosts.filter((host) => /^https:\/\/[a-z0-9*.-]+$/i.test(String(host)))].filter((host) => !have.has(host.toLowerCase()) && have.add(host.toLowerCase()));
-    if (!added.length && kept.length === sources.length) continue;
-    parts[at] = [name, ...(kept.length || added.length ? [...kept, ...added] : ["'none'"])].join(" ");
-  }
-  return parts.join("; ");
-}
+const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -156,6 +111,82 @@ export function permanentRedirectStatus(status) {
 //   headers.
 export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
+}
+
+// Production pages load the owner's analytics tags (gtag, gtm.js, Clarity,
+// Cloudflare beacon, Plausible). Their script and reporting hosts must be
+// named in script-src and connect-src or the browser blocks the measurement.
+const MEASUREMENT_SCRIPT_HOSTS = [
+  "https://www.googletagmanager.com",
+  "https://*.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://*.google-analytics.com",
+  "https://www.clarity.ms",
+  "https://*.clarity.ms",
+  "https://static.cloudflareinsights.com",
+];
+const MEASUREMENT_CONNECT_HOSTS = [
+  "https://www.google-analytics.com",
+  "https://*.google-analytics.com",
+  "https://www.googletagmanager.com",
+  "https://*.googletagmanager.com",
+  "https://*.clarity.ms",
+  "https://www.clarity.ms",
+  "https://cloudflareinsights.com",
+  "https://static.cloudflareinsights.com",
+];
+
+const PRODUCTION_BUILD_STAMP = "data-shipsite-build=\"production\"";
+
+/** Preview and production share one client bundle, so the production gate is this stamp, not a compile-time env. */
+async function stampProductionBuild(response, headers) {
+  const html = await response.text();
+  if (html.includes(PRODUCTION_BUILD_STAMP)) return html;
+  const stamped = html.replace(/<html\b/i, `<html ${PRODUCTION_BUILD_STAMP}`);
+  if (stamped === html) return null;
+  headers.set("Content-Length", String(new TextEncoder().encode(stamped).byteLength));
+  return stamped;
+}
+
+export function withMeasurementHosts(policy, extraHosts, scriptHashes = []) {
+  const script = new Set(MEASUREMENT_SCRIPT_HOSTS);
+  const connect = new Set(MEASUREMENT_CONNECT_HOSTS);
+  for (const host of extraHosts) {
+    if (typeof host !== "string" || !host.startsWith("https://")) continue;
+    script.add(host);
+    connect.add(host);
+  }
+  const directives = new Map();
+  for (const part of String(policy).split(";")) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const space = trimmed.indexOf(" ");
+    const name = (space === -1 ? trimmed : trimmed.slice(0, space)).toLowerCase();
+    const value = space === -1 ? "" : trimmed.slice(space + 1).trim();
+    if (!directives.has(name)) directives.set(name, value);
+  }
+  const join = (name, hosts) => {
+    const existing = new Set((directives.get(name) ?? "").split(/\s+/).filter(Boolean));
+    for (const host of hosts) existing.add(host);
+    directives.set(name, [...existing].join(" "));
+  };
+  if (!directives.has("script-src") && !directives.has("default-src")) {
+    directives.set("script-src", "'self'");
+  }
+  if (directives.has("script-src")) join("script-src", script);
+  else join("default-src", script);
+  if (Array.isArray(scriptHashes) && scriptHashes.length && directives.has("script-src")) {
+    const hashed = new Set((directives.get("script-src") ?? "").split(/\s+/).filter(Boolean));
+    hashed.add("'wasm-unsafe-eval'");
+    hashed.add("blob:");
+    for (const hash of scriptHashes) {
+      if (typeof hash === "string" && hash) hashed.add(hash.startsWith("'") ? hash : `'${hash}'`);
+    }
+    directives.set("script-src", [...hashed].join(" "));
+  }
+  if (!directives.has("connect-src")) directives.set("connect-src", "'self'");
+  join("connect-src", connect);
+  return [...directives.entries()].map(([name, value]) => (value ? `${name} ${value}` : name)).join("; ");
 }
 
 export function publicHostRedirect(request, env) {
@@ -248,12 +279,21 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
-    }
     const status = permanentRedirectStatus(response.status);
+    const type = (headers.get("Content-Type") ?? "").toLowerCase();
+    if (type.includes("text/html")) {
+      const manifest = await loadCspManifest(env, request.url);
+      const extras = Array.isArray(manifest?.hosts) ? manifest.hosts : [];
+      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const hashes = Array.isArray(manifest?.routes?.[routeKey]) ? manifest.routes[routeKey] : [];
+      headers.set("Content-Security-Policy", withMeasurementHosts(headers.get("Content-Security-Policy") ?? "", extras, hashes));
+      // The analytics loader reads this at run time. A compile-time
+      // NEXT_PUBLIC_BUILD_ENV check is dropped from the shared client bundle.
+      if (env.SHIPSITE_ENVIRONMENT === "production") {
+        const stamped = await stampProductionBuild(response, headers);
+        if (stamped) return new Response(stamped, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+      }
+    }
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

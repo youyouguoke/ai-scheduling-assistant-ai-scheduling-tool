@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_ENV: process.env.NEXT_PUBLIC_BUILD_ENV ?? "",
+  },
   output: "export",
   distDir: "dist",
   // Route contracts and canonical URLs are normalized to a trailing slash by

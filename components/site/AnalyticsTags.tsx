@@ -11,6 +11,12 @@ type AnalyticsTagsConfig = {
   plausible?: { domain?: string; src?: string };
 };
 
+type TagWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+};
+
 function appendScript(src: string, attrs?: Record<string, string>): void {
   const script = document.createElement("script");
   script.src = src;
@@ -21,16 +27,23 @@ function appendScript(src: string, attrs?: Record<string, string>): void {
   document.head.appendChild(script);
 }
 
-/** Loads configured vendor tags once, and only on the production build. */
+/**
+ * Loads configured vendor tags once, and only on the production build.
+ * The build mode is read from the document the Worker stamps, not from a
+ * compile-time comparison. Next inlines NEXT_PUBLIC_BUILD_ENV and drops the
+ * whole effect when that comparison is false in the preview compile, which is
+ * the bundle production pages also serve.
+ */
 export function AnalyticsTags() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    const mode = document.documentElement.getAttribute("data-shipsite-build");
+    if (mode !== "production") return;
     const tags = (siteConfig as { analyticsTags?: AnalyticsTagsConfig }).analyticsTags;
     if (!tags) return;
 
+    const win = window as TagWindow;
     const ga4 = typeof tags.ga4 === "string" ? tags.ga4.trim() : "";
     if (ga4) {
-      const win = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
       win.dataLayer = win.dataLayer || [];
       win.gtag = function gtag() {
         win.dataLayer?.push(arguments);
@@ -42,7 +55,6 @@ export function AnalyticsTags() {
 
     const gtm = typeof tags.gtm === "string" ? tags.gtm.trim() : "";
     if (gtm) {
-      const win = window as Window & { dataLayer?: unknown[] };
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       appendScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`);
@@ -50,7 +62,6 @@ export function AnalyticsTags() {
 
     const clarity = typeof tags.clarity === "string" ? tags.clarity.trim() : "";
     if (clarity) {
-      const win = window as Window & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[] } };
       win.clarity = win.clarity || function clarityQueue() {
         (win.clarity!.q = win.clarity!.q || []).push(arguments);
       };

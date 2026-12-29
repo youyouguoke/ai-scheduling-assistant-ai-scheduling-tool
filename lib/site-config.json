@@ -960,7 +960,8 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-XZNBDDGBWW"
+    "ga4": "G-XZNBDDGBWW",
+    "gtm": "GTM-NS39W9HH"
   },
   "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }
