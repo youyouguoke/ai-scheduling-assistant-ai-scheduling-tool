@@ -74,6 +74,8 @@ export function withMeasurementHosts(policy, extraHosts = []) {
   return parts.join("; ");
 }
 
+const cspManifestCache = new WeakMap();
+
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
   if (!cached) {
