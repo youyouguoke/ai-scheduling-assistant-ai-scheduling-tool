@@ -78,12 +78,12 @@
       "contentKey": "compare",
       "title": "AI Scheduling Assistant compared with calendar apps",
       "description": "Where Calendly, Motion, and Reclaim are stronger, and what AI Scheduling Assistant does instead: a pasted week, with no calendar login.",
-      "index": false,
+      "index": true,
       "canonical": "/compare/",
       "navLabel": "Compare",
       "role": "compare",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/compare/",
@@ -99,7 +99,7 @@
       ],
       "copyContractRef": "copy:5e4609d22448d0c96b2b6bce96d8ca2a64e627b6dd1a40abe90d353a48490824",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/methodology/",
